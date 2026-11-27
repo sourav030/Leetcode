@@ -1,28 +1,29 @@
 class Solution {
 public:
     int trap(vector<int>& height) {
-        int totalWater=0;
-        int maxBuilding=0;
-        int indexMax=0;
-        for(int i=0; i<height.size(); i++){
-            if(height[i]>maxBuilding){
-                maxBuilding=height[i];
-                indexMax=i;
+        int ans=0;
+        int maxBuild=-1;
+        int maxi=INT_MIN;
+        int n=height.size()-1;
+        for(int i=0;i<height.size();i++){
+            if(height[i]>maxi){
+                maxi=height[i];
+                maxBuild=i;
             }
         }
-        int prev=height[0];
-        for(int i=0; i<indexMax; i++){
-            prev=max(prev,height[i]);
-            int water=prev-height[i];
-            totalWater+=water;
+
+        int leftMax=height[0];
+        for(int i=0; i<maxBuild; i++){
+            leftMax=max(leftMax,height[i]);
+            int water=leftMax-height[i];
+            ans+=water;
         }
-        int j=height.size()-1;
-        prev=height[j];
-        for(int i=j; i>indexMax; i--){
-            prev=max(prev,height[i]);
-            int water=prev-height[i];
-            totalWater+=water;
+        int rightMax=height[n];
+        for(int i=n; i>maxBuild; i--){
+            rightMax=max(rightMax,height[i]);
+            int water=rightMax-height[i];
+            ans+=water;
         }
-        return totalWater;
+        return ans;
     }
 };
