@@ -2,45 +2,27 @@ class Solution {
 public:
     int evalRPN(vector<string>& tokens) {
         stack<int>st;
-        for(int i=0; i<tokens.size(); i++){
-            string ele=tokens[i];
-            if(ele=="+" or ele=="-" or ele=="*" or ele=="/"){
-                if(ele=="+"){
-                    int a=st.top();
-                    st.pop();
-                    int b=st.top();
-                    st.pop();
-                    int val=b+a;
-                    st.push(val);
-                }
-                else if(ele=="-"){
-                    int a=st.top();
-                    st.pop();
-                    int b=st.top();
-                    st.pop();
-                    int val=b-a;
-                    st.push(val);
-                }
-                else if(ele=="*"){
-                    int a=st.top();
-                    st.pop();
-                    int b=st.top();
-                    st.pop();
-                    int val=b*a;
-                    st.push(val);
-                }
-                else{
-                    int a=st.top();
-                    st.pop();
-                    int b=st.top();
-                    st.pop();
-                    int val=b/a;
-                    st.push(val);
-                }
+        for(auto token:tokens){
+            if(token!="*" and token!="-" and token!="+" and token!="/"){
+                st.push(stoi(token));
             }
             else{
-                int val=stoi(ele);
-                st.push(val);
+                int a=st.top();
+                st.pop();
+                int b=st.top();
+                st.pop();
+                if(token=="*"){
+                    st.push(b*a);
+                }
+                else if(token=="+"){
+                    st.push(b+a);
+                }
+                else if(token=="-"){
+                    st.push(b-a);
+                }
+                else{
+                    st.push(b/a);
+                }
             }
         }
         return st.top();
