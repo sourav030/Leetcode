@@ -1,48 +1,48 @@
 class Solution {
 public:
     string decodeString(string s) {
-        stack<int> counts;
-        stack<string> resultStack;
-        string res = "";
-        int i = 0;
-
-        while (i < s.length()) {
-            if (isdigit(s[i])) {
-                int count = 0;
-              
-                while (isdigit(s[i])) {
-                    count = 10 * count + (s[i] - '0');
-                    i++;
-                }
-                counts.push(count);
-            } 
-            else if (s[i] == '[') {
-             
-                resultStack.push(res);
-                res = "";
-                i++;
-            } 
-            else if (s[i] == ']') {
-             
-                string temp = res;
-                res = resultStack.top();
-                resultStack.pop();
+        stack<string> st;
+        
+        for (char ele : s) {
+            if (ele != ']') {
                 
-                int repeatTimes = counts.top();
-                counts.pop();
-                
-            
-                while (repeatTimes--) {
-                    res += temp;
-                }
-                i++;
+                st.push(string(1, ele));
             } 
             else {
-             
-                res += s[i];
-                i++;
+            
+                string a = "";
+                while (!st.empty() && st.top() != "[") {
+                    a = st.top() + a; 
+                    st.pop();
+                }
+                st.pop(); 
+
+              
+                string numStr = "";
+                while (!st.empty() && isdigit(st.top()[0])) {
+                    numStr = st.top() + numStr;
+                    st.pop();
+                }
+                int count = stoi(numStr);
+
+                
+                string repeated = "";
+                while (count--) {
+                    repeated += a;
+                }
+                
+                
+                st.push(repeated);
             }
         }
-        return res;
+
+     
+        string ans = "";
+        while (!st.empty()) {
+            ans = st.top() + ans;
+            st.pop();
+        }
+        
+        return ans;
     }
 };
