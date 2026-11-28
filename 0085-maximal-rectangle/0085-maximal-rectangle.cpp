@@ -1,63 +1,53 @@
 class Solution {
 public:
-    int area(vector<int>& arr) {
-        int n = arr.size();
-        vector<int> left(n, -1);
-        vector<int> right(n, n);
-        stack<int> st;
-
-        
-        for(int i = 0; i < n; i++){
-            while(!st.empty() && arr[st.top()] >= arr[i]){
+    int solve(vector<int>nums){
+        int n=nums.size();
+        vector<int>NextGreater(n,n);
+        vector<int>PrevGreater(n,-1);
+        stack<int>st;
+        for(int i=n-1; i>=0; i--){
+            while(!st.empty() and nums[i]<= nums[st.top()]){
                 st.pop();
             }
             if(!st.empty()){
-                left[i] = st.top();
+                NextGreater[i]=st.top();
             }
             st.push(i);
         }
-
         while(!st.empty()) st.pop();
-
-       
-        for(int i = n - 1; i >= 0; i--){
-            while(!st.empty() && arr[st.top()] >= arr[i]){
+        for(int i=0; i<n; i++){
+            while(!st.empty() and nums[i]<=nums[st.top()]){
                 st.pop();
             }
             if(!st.empty()){
-                right[i] = st.top();
+                PrevGreater[i]=st.top();
             }
             st.push(i);
         }
-
-        int ans = 0;
-        for(int i = 0; i < n; i++){
-            int width = right[i] - left[i] - 1; 
-            ans = max(ans, width * arr[i]);
+        int ans=0;
+        for(int i=0; i<n; i++){
+            int len=nums[i];
+            int width=NextGreater[i]-PrevGreater[i]-1;
+            ans=max(ans,len*width);
         }
-
         return ans;
+
     }
-
     int maximalRectangle(vector<vector<char>>& matrix) {
-        if(matrix.empty()) return 0;
-
-        int cols = matrix[0].size();
-        vector<int> arr(cols, 0); 
-        int ans = 0;
-
-        for(int i = 0; i < matrix.size(); i++){
-            for(int j = 0; j < cols; j++){ 
-                if(matrix[i][j] == '0'){
-                    arr[j] = 0;
-                } else {
-                    arr[j] += 1;
+        int ans=0;
+        int n=matrix[0].size();
+        vector<int>arr(n,0);
+        for(int i=0;i<matrix.size();i++){
+            for(int j=0; j<matrix[0].size(); j++){
+                if(matrix[i][j]=='1'){
+                    arr[j]+=1;
+                }
+                else{
+                    arr[j]=0;
                 }
             }
-
-            ans = max(ans, area(arr));
+            ans=max(ans,solve(arr));
         }
-
         return ans;
     }
 };
