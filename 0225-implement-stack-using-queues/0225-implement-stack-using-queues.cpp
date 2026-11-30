@@ -1,41 +1,34 @@
 class MyStack {
 public:
-    
     queue<int>q;
-
+    int count;
     MyStack() {
-        
+        count=0;
     }
     
     void push(int x) {
         q.push(x);
+        for(int i=0; i<count; i++){
+            int val=q.front();
+            q.pop();
+            q.push(val);
+        }
+        count++;
     }
     
     int pop() {
-        if(q.empty()){
-            return -1;
-        }
-        vector<int>arr;
-        while(!q.empty()){
-            arr.push_back(q.front());
-            q.pop();
-        }
-        int ele=arr.back();
-        arr.pop_back();
-        for(auto ele:arr){
-            q.push(ele);
-        }
-        return ele;
+        if(q.empty()) return -1;
+        int val=q.front();
+        q.pop();
+        count--;
+        return val;
     }
     
     int top() {
-        int x=pop();
-
-        if(x==-1){
-            return x;
+        if(q.empty()){
+            return -1;
         }
-        q.push(x);
-        return x;
+        return q.front();
     }
     
     bool empty() {
