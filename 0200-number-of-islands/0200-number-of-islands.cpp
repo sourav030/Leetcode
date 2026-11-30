@@ -1,33 +1,51 @@
+
 class Solution {
 public:
+    vector<vector<int>> arr;
+    int row, col;
 
-    vector<int>row={0,0,1,-1};
-    vector<int>col={1,-1,0,0};
-    void dfs(vector<vector<bool>>&visited, vector<vector<char>>&grid, int r, int c){
-        visited[r][c]=true;
-        for(int i=0; i<4; i++){
-            int new_r=r+row[i];
-            int new_c=c+col[i];
-            if(new_r>=0 and new_r<visited.size() and new_c>=0 and new_c<visited[0].size()){
-                if(!visited[new_r][new_c] and grid[new_r][new_c]=='1'){
-                    dfs(visited,grid,new_r,new_c);
-                }
-            }
+    vector<int> dx = {1, -1, 0, 0};
+    vector<int> dy = {0, 0, 1, -1};
+
+    void solve(vector<vector<char>>& grid, int i, int j) {
+
+        if(i < 0 || i >= row || j < 0 || j >= col)
+            return;
+
+        if(arr[i][j] == 1 || grid[i][j] == '0')
+            return;
+
+        arr[i][j] = 1;
+
+        for(int r = 0; r < 4; r++) {
+            int nr = i + dx[r];
+            int nc = j + dy[r];
+
+            solve(grid, nr, nc);
         }
     }
+
     int numIslands(vector<vector<char>>& grid) {
-        int row=grid.size();
-        int col=grid[0].size();
-        vector<vector<bool>>visited(row,vector<bool>(col,0));
-        int count=0;
-        for(int i=0; i<grid.size(); i++){
-            for(int j=0; j<grid[0].size(); j++){
-                if(!visited[i][j] and grid[i][j]=='1'){
+
+        if(grid.empty()) return 0;
+
+        row = grid.size();
+        col = grid[0].size();
+
+        arr.resize(row, vector<int>(col, 0));
+
+        int count = 0;
+
+        for(int i = 0; i < row; i++) {
+            for(int j = 0; j < col; j++) {
+
+                if(arr[i][j] == 0 && grid[i][j] == '1') {
                     count++;
-                    dfs(visited,grid, i,j);
+                    solve(grid, i, j);
                 }
             }
         }
+
         return count;
     }
 };
