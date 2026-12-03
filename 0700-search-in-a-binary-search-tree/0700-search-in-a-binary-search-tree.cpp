@@ -11,18 +11,19 @@
  */
 class Solution {
 public:
-    TreeNode* searchBST(TreeNode* root, int val) {
+    TreeNode* solve(TreeNode* root, int val){
         if(!root){
-            return nullptr;
-        }
-        if(root->val==val){
             return root;
         }
+        if(root->val==val) return root;
         if(root->val<val){
-            return searchBST(root->right,val);
+            return solve(root->right,val);
         }
         else{
-            return searchBST(root->left,val);
+            return solve(root->left,val);
         }
+    }
+    TreeNode* searchBST(TreeNode* root, int val) {
+        return solve(root,val);
     }
 };
