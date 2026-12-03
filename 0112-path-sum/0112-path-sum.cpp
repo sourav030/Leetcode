@@ -11,22 +11,22 @@
  */
 class Solution {
 public:
-    bool solve(TreeNode* root, int sum, int target){
+    bool solve(TreeNode* root,int targetSum,int sum){
         if(!root){
             return false;
         }
         if(!root->left and !root->right){
-            sum+=root->val;
-            if(sum==target){
+            if(sum+root->val==targetSum){
                 return true;
             }
+            else{
+                return false;
+            }
         }
-        sum+=root->val;
-        bool left=solve(root->left,sum,target);
-        bool right=solve(root->right,sum,target);
-        return left||right;
+        return solve(root->left,targetSum, sum+root->val) or solve(root->right,targetSum,sum+root->val);
     }
     bool hasPathSum(TreeNode* root, int targetSum) {
-        return solve(root,0,targetSum);
+        if(!root and targetSum==0)return false;
+        return solve(root,targetSum,0);
     }
 };
