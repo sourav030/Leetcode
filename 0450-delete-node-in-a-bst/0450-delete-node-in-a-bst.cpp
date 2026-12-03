@@ -1,39 +1,128 @@
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
- *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
- * };
- */
+
 class Solution {
 public:
-    vector<int>ans;
-    void inorder(TreeNode* root, int key){
-        if(!root){
-            return ;
+    void solve(TreeNode* root, int key, TreeNode* prev) {
+        if (!root) {
+            return;
         }
-        inorder(root->left,key);
-        if(root->val!=key){
-            ans.push_back(root->val);
+
+        if (root->val == key) {
+
+         
+            if (!root->left && !root->right) {
+                if (!prev) {
+                    return;
+                }
+
+                if (prev->left == root) {
+                    prev->left = nullptr;
+                }
+                else {
+                    prev->right = nullptr;
+                }
+
+                delete root;
+                return;
+            }
+
+          
+            else if (root->right) {
+
+                
+                TreeNode* temp = root->right;
+                TreeNode* parent = root;
+
+                while (temp->left) {
+                    parent = temp;
+                    temp = temp->left;
+                }
+
+                root->val = temp->val;
+
+              
+                if (parent == root) {
+                    parent->right = temp->right;
+                }
+                else {
+                    parent->left = temp->right;
+                }
+
+                delete temp;
+                return;
+            }
+
+           
+            else {
+                if (!prev) {
+                 
+                    TreeNode* temp = root->left;
+                    root->val = temp->val;
+                    root->left = temp->left;
+                    root->right = temp->right;
+                    delete temp;
+                    return;
+                }
+
+                if (prev->left == root) {
+                    prev->left = root->left;
+                }
+                else {
+                    prev->right = root->left;
+                }
+
+                delete root;
+                return;
+            }
         }
-        inorder(root->right,key);
+
+        if (root->val < key) {
+            solve(root->right, key, root);
+        }
+        else {
+            solve(root->left, key, root);
+        }
     }
-    TreeNode* solve(vector<int>ans, int start, int end){
-        if(start>end){
+
+    TreeNode* deleteNode(TreeNode* root, int key) {
+
+        if (!root) {
             return nullptr;
         }
-        int mid=start+(end-start)/2;
-        TreeNode* root=new TreeNode(ans[mid]);
-        root->left=solve(ans,start,mid-1);
-        root->right=solve(ans,mid+1,end);
+
+    
+        if (root->val == key) {
+
+            if (!root->left && !root->right) {
+                delete root;
+                return nullptr;
+            }
+
+            if (!root->left) {
+                TreeNode* temp = root->right;
+                delete root;
+                return temp;
+            }
+
+            if (!root->right) {
+                TreeNode* temp = root->left;
+                delete root;
+                return temp;
+            }
+
+            TreeNode* temp = root->right;
+
+            while (temp->left) {
+                temp = temp->left;
+            }
+
+            root->val = temp->val;
+            solve(root->right, temp->val, root);
+
+            return root;
+        }
+
+        solve(root, key, nullptr);
+
         return root;
-    }
-    TreeNode* deleteNode(TreeNode* root, int key) {
-        inorder(root,key);
-        return solve(ans,0,ans.size()-1);
     }
 };
