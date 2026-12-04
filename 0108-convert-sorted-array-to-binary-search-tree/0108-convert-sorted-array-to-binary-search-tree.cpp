@@ -16,14 +16,14 @@ public:
             return nullptr;
         }
         int mid=start+(end-start)/2;
-        TreeNode* root=new TreeNode(nums[mid]);
-        root->left=solve(nums,start,mid-1);
-        root->right=solve(nums,mid+1,end);
+        TreeNode* root= new TreeNode(nums[mid]);
+        root->left=solve(nums, start,mid-1);
+        root->right=solve(nums, mid+1, end);
         return root;
     }
     TreeNode* sortedArrayToBST(vector<int>& nums) {
         int start=0;
         int end=nums.size()-1;
-        return solve(nums,start,end);
+        return solve(nums, start, end);
     }
 };
