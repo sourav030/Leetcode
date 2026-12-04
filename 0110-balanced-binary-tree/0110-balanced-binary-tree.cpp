@@ -13,9 +13,7 @@ class Solution {
 public:
     bool balanced=true;
     int solve(TreeNode* root){
-        if(!root){
-            return 0;
-        }
+        if(!root) return 0;
         int left=solve(root->left);
         int right=solve(root->right);
         if(abs(left-right)>1){
@@ -24,7 +22,7 @@ public:
         return 1+max(left,right);
     }
     bool isBalanced(TreeNode* root) {
-        solve(root);
-        return balanced;
+        int ans= solve(root);
+         return balanced;
     }
 };
