@@ -11,14 +11,26 @@
  */
 class Solution {
 public:
+    int ans=INT_MAX;
+    int solve(TreeNode* root){
+        if(!root){
+            return 0;
+        }
+        if(!root->left and !root->right){
+            return 1;
+        }
+        if(!root->left){
+            return 1+solve(root->right);
+        }
+        if(!root->right){
+            return 1+solve(root->left);
+        }
+        int left=solve(root->left);
+        int right=solve(root->right);
+        return 1+min(left,right);
+
+    }
     int minDepth(TreeNode* root) {
-        if (!root) return 0;
-        
-      
-        if (!root->left) return 1 + minDepth(root->right);
-        if (!root->right) return 1 + minDepth(root->left);
-        
-        
-        return 1 + min(minDepth(root->left), minDepth(root->right));
+        return solve(root);
     }
 };
