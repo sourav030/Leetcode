@@ -12,24 +12,23 @@
 class Solution {
 public:
     unordered_map<int,int>mp;
-    TreeNode* solve(vector<int>postOrder,int &idx,int start,int end){
-        if(idx<0 or start>end){
+    TreeNode* solve(vector<int>& inorder, vector<int>& postorder, int &idx, int start, int end){
+        if(start>end or idx<0){
             return nullptr;
         }
-        int val=postOrder[idx--];
-        TreeNode* root=new TreeNode(val);
-        int index=mp[val];
-        root->right=solve(postOrder,idx,index+1,end);
-        root->left=solve(postOrder,idx,start,index-1);
+        TreeNode* root=new TreeNode(postorder[idx]);
+        int mid=mp[postorder[idx--]];
+        root->right=solve(inorder, postorder,idx,mid+1,end);
+        root->left=solve(inorder, postorder,idx,start,mid-1);
         return root;
     }
     TreeNode* buildTree(vector<int>& inorder, vector<int>& postorder) {
         for(int i=0; i<inorder.size(); i++){
             mp[inorder[i]]=i;
         }
-        int idx=postorder.size()-1;
+        int idx=inorder.size()-1;
         int start=0;
         int end=idx;
-        return solve(postorder,idx,start,end);
+        return solve(inorder,postorder,idx,start,end);
     }
 };
