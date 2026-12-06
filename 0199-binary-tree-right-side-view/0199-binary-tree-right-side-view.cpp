@@ -11,19 +11,22 @@
  */
 class Solution {
 public:
-    vector<int>ans;
-    void solve(TreeNode* root, int level){
-        if(!root){
-            return;
-        }
-        if(ans.size()==level){
-            ans.push_back(root->val);
-        }
-        solve(root->right,level+1);
-        solve(root->left,level+1);
-    }
     vector<int> rightSideView(TreeNode* root) {
-        solve(root,0);
+        vector<int>ans;
+        if(!root)return ans;
+        queue<TreeNode*>q;
+        q.push(root);
+        while(!q.empty()){
+            TreeNode* node=q.front();
+            ans.push_back(node->val);
+            int n=q.size();
+            for(int i=0; i<n; i++){
+                TreeNode* node=q.front();
+                q.pop();
+                if(node->right) q.push(node->right);
+                if(node->left) q.push(node->left);
+            }
+        }
         return ans;
     }
 };
