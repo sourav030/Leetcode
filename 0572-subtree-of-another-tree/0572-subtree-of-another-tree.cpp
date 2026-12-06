@@ -11,29 +11,22 @@
  */
 class Solution {
 public:
-    bool solve(TreeNode* root1, TreeNode* root2){
-        if(!root1 and !root2){
-            return true;
-        }
-        if(!root1 or !root2){
-            return false;
-        }
-        if(root1->val!=root2->val){
-            return false;
-        }
-        return solve(root1->left,root2->left) and solve(root1->right,root2->right);
+    bool check(TreeNode* root, TreeNode* subRoot){
+        if(!root and !subRoot) return true;
+        if(!root or !subRoot)  return false;
+        if (root->val != subRoot->val) return false;
+        return check(root->left,subRoot->left) and check(root->right,subRoot->right);
     }
     bool isSubtree(TreeNode* root, TreeNode* subRoot) {
-        if(!root){
+        if(!root and !subRoot){
+            return true;
+        }
+        if(!root or !subRoot){
             return false;
         }
-        if(root->val==subRoot->val){
-            if(solve(root,subRoot)){
-                return true;
-            }
+        if( check(root,subRoot)){
+            return true;
         }
-        bool left=isSubtree(root->left,subRoot);
-        bool right=isSubtree(root->right,subRoot);
-        return left or right;
+        return isSubtree(root->left,subRoot) or isSubtree(root->right,subRoot);
     }
 };
