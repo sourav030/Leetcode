@@ -11,22 +11,27 @@
  */
 class Solution {
 public:
-   vector<string>ans;
-   void solve(TreeNode* root, string st){
-    if(!root) return;
-    st+=to_string(root->val)+"->";
-    if(!root->left and !root->right){
-        st.pop_back();
-        st.pop_back();
-        ans.push_back(st);
-        return;
+    vector<string>ans;
+    void solve(TreeNode* root, string str){
+        if(!root){
+            return;
+        }
+        if(!root->left and !root->right){
+            str += to_string(root->val);
+
+            ans.push_back(str);
+            return;
+        }
+         str += to_string(root->val);
+
+        str.push_back('-');
+        str.push_back('>');
+        solve(root->left,str);
+        solve(root->right,str);
     }
-    solve(root->left,st);
-    solve(root->right,st);
-   }
     vector<string> binaryTreePaths(TreeNode* root) {
-        string ans1="";
-        solve(root,ans1);
+        string str;
+        solve(root,str);
         return ans;
     }
 };
