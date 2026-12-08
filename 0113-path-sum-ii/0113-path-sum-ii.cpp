@@ -12,21 +12,23 @@
 class Solution {
 public:
     vector<vector<int>>ans;
-    void solve(TreeNode* root, int sum, vector<int>arr){
+    void solve(TreeNode* root, int sum, vector<int>arr, int targetSum){
         if(!root){
+           
             return;
         }
-        sum-=root->val;
+        sum+=root->val;
         arr.push_back(root->val);
-        if(sum==0 and !root->left and !root->right){
-            ans.push_back(arr);
+        if(!root->left and !root->right){
+             if(sum==targetSum) ans.push_back(arr);
+             return;
         }
-        solve(root->left,sum,arr);
-        solve(root->right,sum,arr);
+        solve(root->left,sum,arr,targetSum);
+        solve(root->right,sum,arr,targetSum);
     }
     vector<vector<int>> pathSum(TreeNode* root, int targetSum) {
         vector<int>arr;
-        solve(root,targetSum,arr);
+        solve(root,0,arr,targetSum);
         return ans;
     }
 };
