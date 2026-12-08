@@ -11,23 +11,22 @@
  */
 class Solution {
 public:
-    int ans=0;
-    void solve(TreeNode* root, int sum){
+    int sum=0;
+    void solve(TreeNode* root, int val){
         if(!root){
-            return ;
-        }
-        if(!root->left and !root->right){
-            sum=sum*10+root->val;
-            ans+=sum;
             return;
         }
-        int a=sum*10+root->val;
-        solve(root->left,a);
-        solve(root->right,a); 
+        val=val*10+root->val;
+        if(!root->left and !root->right){
+            sum+=val;
+            return;
+        }
+        solve(root->left,val);
+        solve(root->right,val);
     }
     int sumNumbers(TreeNode* root) {
-        long long sum=0;
-        solve(root,sum);
-        return ans;
+        int val=0;
+        solve(root,val);
+        return sum;
     }
 };
