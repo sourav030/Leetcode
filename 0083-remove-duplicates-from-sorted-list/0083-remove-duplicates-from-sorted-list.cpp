@@ -1,23 +1,20 @@
 class Solution {
 public:
     ListNode* deleteDuplicates(ListNode* head) {
-        if (!head) return nullptr;
-
-        ListNode* start = head;
-        ListNode* tail = head;
-
-        head = head->next;
-        tail->next = nullptr;
+        ListNode* head1 = new ListNode(-121);
+        ListNode* tail = head1;
 
         while (head) {
-            if (head->val != tail->val) {
+            if (tail->val != head->val) {
                 tail->next = head;
                 tail = tail->next;
             }
+
             head = head->next;
         }
 
-        tail->next = nullptr;  // important fix
-        return start;
+        tail->next = nullptr;
+
+        return head1->next;
     }
 };
