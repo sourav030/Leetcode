@@ -12,20 +12,25 @@
 class Solution {
 public:
     int count=0;
-    void Check(TreeNode* root, int targetSum, long long sum){
-        if(!root) return;
+    void solve(TreeNode* root, int targetSum, long long sum){
+        if(!root){
+            return;
+        }
         sum+=root->val;
-        if(sum==targetSum) count++;
-        Check(root->left,targetSum,sum);
-        Check(root->right,targetSum,sum);
+        if(sum==targetSum){
+            count++;
+        }
+        solve(root->left,targetSum, sum);
+        solve(root->right , targetSum, sum);
     }
     int pathSum(TreeNode* root, int targetSum) {
         if(!root){
             return 0;
         }
-        Check(root,targetSum,0);
-        int a=pathSum(root->left,targetSum);
-        int b=pathSum(root->right,targetSum);
+        long long sum=0;
+        solve(root,targetSum, sum);
+        pathSum(root->left,targetSum);
+        pathSum(root->right,targetSum);
         return count;
     }
 };
