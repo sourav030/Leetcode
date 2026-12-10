@@ -11,32 +11,20 @@
  */
 class Solution {
 public:
-    void solve(TreeNode* root, int val, TreeNode* prev){
+    TreeNode* solve(TreeNode* root, int val){
         if(!root){
-            TreeNode* Node=new TreeNode(val);
-            if(prev->val<val){
-                prev->right=Node;
-                return;
-            }
-            else{
-                prev->left=Node;
-                return;
-            }
+            TreeNode* node=new TreeNode(val);
+            return node;
         }
-        if(root->val<val){
-        solve(root->right,val,root);
+        if(root->val>val){
+            root->left=solve(root->left,val);
         }
-        else{
-        solve(root->left,val,root);
+        else if(root->val<val){
+            root->right=solve(root->right,val);
         }
+        return root;
     }
     TreeNode* insertIntoBST(TreeNode* root, int val) {
-        if(!root){
-            TreeNode* a=new TreeNode(val);
-            return a;
-        }
-        TreeNode* prev=nullptr;
-        solve(root,val,prev);
-        return root;
+        return solve(root,val);   
     }
 };
