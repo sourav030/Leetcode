@@ -11,19 +11,18 @@
  */
 class Solution {
 public:
-    TreeNode* solve(vector<int>&preorder,int &idx, int maxi, int mini){
-            if(idx>=preorder.size() or preorder[idx]<mini or preorder[idx]>maxi){
-                return nullptr;
-            }
-            TreeNode* root=new TreeNode(preorder[idx++]);
-            root->left=solve(preorder,idx,root->val,mini);
-            root->right=solve(preorder,idx,maxi,root->val);
-            return root;
+    TreeNode* solve(vector<int>preorder, int &i, int bound){
+        if(i>=preorder.size() or preorder[i]>bound){
+            return nullptr;
+        }
+        TreeNode* root=new TreeNode(preorder[i++]);
+        root->left=solve(preorder,i,root->val);
+        root->right=solve(preorder,i, bound);
+        return root;
     }
     TreeNode* bstFromPreorder(vector<int>& preorder) {
-        int idx=0;
-        int maxi=INT_MAX;
-        int mini=INT_MIN;
-        return solve(preorder,idx,maxi,mini);
+        int i=0;
+        int bound=INT_MAX;
+        return solve(preorder,i,bound);
     }
 };
