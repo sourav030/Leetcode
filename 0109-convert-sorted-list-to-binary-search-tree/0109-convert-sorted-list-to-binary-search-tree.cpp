@@ -21,29 +21,24 @@
  */
 class Solution {
 public:
-    TreeNode* buildtree(vector<int>v , int start, int end)
-    {
-        if(start>end)
-        {
-            return NULL;
+    TreeNode* solve(vector<int>&arr, int start, int end){
+        if(start>end){
+            return nullptr;
         }
-        int mid=(start+end)/2;
-        TreeNode* root= new TreeNode(v[mid]);
-        root->left=buildtree(v,start,mid-1);
-        root->right=buildtree(v,mid+1,end);
+        int mid=start+(end-start)/2;
+        TreeNode* root=new TreeNode(arr[mid]);
+        root->left=solve(arr,start, mid-1);
+        root->right=solve(arr,mid+1,end);
         return root;
     }
     TreeNode* sortedListToBST(ListNode* head) {
-        vector<int>v;
-        while(head!=NULL)
-        {
-            v.push_back(head->val);
+        vector<int>arr;
+        while(head){
+            arr.push_back(head->val);
             head=head->next;
         }
-        return buildtree(v,0,v.size()-1);
+        int start=0;
+        int end=arr.size()-1;
+        return solve(arr,start, end);
     }
-    
-    // first of all create a vector and the value of linked list
-    //second of create function buildtree such it find the mid value and add on root
-    //find binary seach technique to add left and right part of tree
 };
