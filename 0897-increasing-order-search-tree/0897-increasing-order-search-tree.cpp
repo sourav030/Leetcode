@@ -11,24 +11,18 @@
  */
 class Solution {
 public:
-    void solve(TreeNode* root, vector<int>&vec){
+    void solve(TreeNode* root, TreeNode* &dummy){
         if(!root) return;
-        solve(root->left,vec);
-        vec.push_back(root->val);
-        solve(root->right,vec);
-    }
-    TreeNode* buildTree(vector<int>&nums,int &idx){
-        if(idx>=nums.size()){
-            return nullptr;
-        }
-        TreeNode* root= new TreeNode(nums[idx++]);
-        root->right=buildTree(nums,idx);
-        return root;
+        solve(root->left,dummy);
+        root->left=nullptr;
+        dummy->right=root;
+        dummy=dummy->right;
+        solve(root->right,dummy);
     }
     TreeNode* increasingBST(TreeNode* root) {
-        vector<int>vec;
-        solve(root,vec);
-        int idx=0;
-        return buildTree(vec,idx);
+        TreeNode* dummy=new TreeNode(-1);
+        TreeNode* temp=dummy;
+        solve(root,dummy);
+        return temp->right;
     }
 };
