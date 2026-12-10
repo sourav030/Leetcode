@@ -1,39 +1,28 @@
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
 class Solution {
 public:
-    vector<int> validNodes;
-
- 
-    void preorder(TreeNode* root, int low, int high) {
-        if (!root) return;
-        if (root->val >= low && root->val <= high) {
-            validNodes.push_back(root->val);
-        }
-        preorder(root->left, low, high);
-        preorder(root->right, low, high);
-    }
-
-  
-    TreeNode* insertBST(TreeNode* root, int val) {
-        if (!root) return new TreeNode(val);
-
-        if (val < root->val)
-            root->left = insertBST(root->left, val);
-        else
-            root->right = insertBST(root->right, val);
-
-        return root;
-    }
-
-   
     TreeNode* trimBST(TreeNode* root, int low, int high) {
-        preorder(root, low, high); // Step 1: collect values
-
-        TreeNode* newRoot = nullptr;
-
-        for (int val : validNodes) {
-            newRoot = insertBST(newRoot, val); // Step 2: rebuild
+        if(!root){
+            return nullptr;
         }
-
-        return newRoot;
+        if(root->val<low){
+            return trimBST(root->right,low,high);
+        }
+        if(root->val>high){
+            return trimBST(root->left,low,high);
+        }
+        root->left=trimBST(root->left,low,high);
+        root->right=trimBST(root->right,low,high);
+        return root;
     }
 };
