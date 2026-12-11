@@ -12,16 +12,17 @@
 class Solution {
 public:
     unordered_map<int,int>mp;
-    bool solve(TreeNode* root,int sum){
+    bool solve(TreeNode* root, int k){
         if(!root){
             return false;
         }
-        if(mp.find(sum-root->val)!=mp.end()){
+        if(mp.find(k-root->val)!=mp.end()){
             return true;
         }
         mp[root->val]=1;
-        return solve(root->left,sum)|| solve(root->right,sum);
+       return  solve(root->left,k) or solve(root->right,k);
     }
+
     bool findTarget(TreeNode* root, int k) {
         return solve(root,k);
     }
