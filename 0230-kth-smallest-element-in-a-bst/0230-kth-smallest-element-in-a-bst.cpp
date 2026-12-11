@@ -11,19 +11,21 @@
  */
 class Solution {
 public:
-    int ans=-1;
-    void solve(TreeNode* root, int &k){
-        if(!root or k==0) return;
-        solve(root->left,k);
+    int a;
+    void solve(TreeNode* root,int &k){
+        if(!root or k==0){
+            return;
+        }
+        solve(root->left, k);
         k--;
         if(k==0){
-            ans=root->val;
+            a=root->val;
             return;
         }
         solve(root->right,k);
     }
     int kthSmallest(TreeNode* root, int k) {
-        solve(root,k);
-        return ans;
+        solve(root, k);
+        return a;
     }
 };
